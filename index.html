@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Idea Board</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            animation: containerSlideIn 0.6s ease-out;
+        }
+
+        @keyframes containerSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-size: 32px;
+            color: #667eea;
+            margin-bottom: 8px;
+            font-weight: 700;
+            text-shadow: none;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: #999;
+            font-weight: 400;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background-color: #f9f9f9;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        select:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #addIdeaBtn {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        #addIdeaBtn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        #addIdeaBtn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+            }
+            50% {
+                box-shadow: 0 5px 30px rgba(76, 175, 80, 0.6);
+            }
+        }
+
+        #clearAllBtn {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        #clearAllBtn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        #clearAllBtn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, #e6000015 0%, #1a1a1a15 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            border-left: 4px solid #e60000;
+            animation: fadeInScale 0.6s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .idea-counter {
+            font-size: 28px;
+            font-weight: 700;
+            color: #e60000;
+            margin-bottom: 5px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(1.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .counter-label {
+            font-size: 12px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .idea-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .idea-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .idea-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .idea-list::-webkit-scrollbar-thumb {
+            background: #e60000;
+            border-radius: 10px;
+        }
+
+        .idea-item {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 10px;
+            border-left: 5px solid #e60000;
+            animation: slideIn 0.3s ease;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        .idea-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(230, 0, 0, 0.2);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #cccccc;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            color: #aaaaaa;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button {
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-icon">💡</div>
+            <h1>IDEA HUB:</h1>
+            <p class="subtitle">Share your creative ideas with the team</p>
+        </div>
+
+        <div class="form-section">
+            <div class="form-group">
+                <label for="nameInput">👤 Enter Your Name</label>
+                <input type="text" id="nameInput" placeholder="Enter your name...">
+            </div>
+
+            <div class="form-group">
+                <label for="ideaInput">✨ Share Your Idea</label>
+                <input type="text" id="ideaInput" placeholder="What's your brilliant idea?">
+            </div>
+
+            <div class="button-group">
+                <button id="addIdeaBtn">➕ Add Idea</button>
+                <button id="clearAllBtn">🗑️ Clear All</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="idea-counter"><span id="ideaCount">0</span></div>
+            <div class="counter-label">Ideas Shared</div>
+        </div>
+
+        <div class="idea-list" id="ideaList">
+            <div class="empty-state">
+                <div class="empty-state-icon">🎯</div>
+                <div class="empty-state-text">No ideas yet. Be the first to share!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nameInput = document.getElementById('nameInput');
+        const ideaInput = document.getElementById('ideaInput');
+        const addIdeaBtn = document.getElementById('addIdeaBtn');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const ideaList = document.getElementById('ideaList');
+        const ideaCount = document.getElementById('ideaCount');
+
+        let ideas = [];
+
+        addIdeaBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            const ideaText = ideaInput.value.trim();
+
+            if (name && ideaText) {
+                const idea = `${ideaText} — suggested by ${name}`;
+                ideas.push(idea);
+                updateIdeaList();
+                updateCounter();
+                // Reset only the idea input
+                ideaInput.value = '';
+                ideaInput.focus();
+            } else {
+                alert('Please enter your name and an idea.');
+            }
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+            if (ideas.length > 0 && confirm('Are you sure you want to clear all ideas?')) {
+                ideas = [];
+                updateIdeaList();
+                updateCounter();
+            }
+        });
+
+        ideaInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                addIdeaBtn.click();
+            }
+        });
+
+        function updateIdeaList() {
+            ideaList.innerHTML = '';
+            if (ideas.length === 0) {
+                ideaList.innerHTML = '<div class="empty-state"><div class="empty-state-icon">🎯</div><div class="empty-state-text">No ideas yet. Be the first to share!</div></div>';
+            } else {
+                ideas.forEach(idea => {
+                    const li = document.createElement('div');
+                    li.className = 'idea-item';
+                    li.textContent = idea;
+                    ideaList.appendChild(li);
+                });
+            }
+        }
+
+        function updateCounter() {
+            ideaCount.textContent = ideas.length;
+        }
+    </script>
+</body>
+</html>
